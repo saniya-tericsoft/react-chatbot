@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Page with Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        p {
+            line-height: 1.6;
+            color: #666;
+        }
+        .notice {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Welcome to My Website</h1>
+        <p>This is a simple example page showing how to embed the AI chatbot.</p>
+        
+        <div class="notice">
+            <strong>💬 Try the chatbot!</strong><br>
+            Look for the floating button in the bottom-right corner.
+        </div>
+        
+        <h2>About Our Chatbot</h2>
+        <p>Our AI chatbot is powered by Google Gemini and can help answer your questions, provide information, and assist with various tasks.</p>
+        
+        <h2>Features</h2>
+        <ul>
+            <li>AI-powered conversations</li>
+            <li>Context-aware responses</li>
+            <li>Real-time interaction</li>
+            <li>24/7 availability</li>
+        </ul>
+    </div>
+
+    <!-- EMBED THE CHATBOT HERE -->
+    <!-- This iframe loads the chatbot from the React dev server running on localhost:3000 -->
+    <iframe 
+        src="http://localhost:3000" 
+        style="position: fixed; bottom: 0; right: 0; width: 100%; height: 100%; border: none; z-index: 9999; pointer-events: none; background: transparent; top: 0; left: 0;"
+        allow="microphone"
+        id="janoo-chatbot-iframe"
+        title="Janoo AI Chatbot"
+        scrolling="no">
+    </iframe>
+
+    <script>
+        // Enable pointer events in the bottom-right corner for the chatbot button
+        const iframe = document.getElementById('janoo-chatbot-iframe');
+        
+        document.addEventListener('mousemove', function(e) {
+            // Enable iframe interaction in bottom-right corner (100x100 area)
+            const bottomRightZone = e.clientX > (window.innerWidth - 100) && e.clientY > (window.innerHeight - 100);
+            iframe.style.pointerEvents = bottomRightZone ? 'auto' : 'none';
+        });
+    </script>
+</body>
+</html>
+
